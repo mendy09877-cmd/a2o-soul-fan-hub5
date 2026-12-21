@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>A2O SOUL FAN HUB | @A2OSOULCANADA</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: '#0D1B2A',
+            navyLight: '#16283D',
+            crimson: '#C8102E',
+            crimsonDark: '#A00C24',
+            softGray: '#CBD5E1'
+          },
+          fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] }
+        }
+      }
+    };
+  </script>
+  <style>
+    body { background-color: #0D1B2A; color: #FFFFFF; }
+    .blur-poster { filter: blur(8px); transition: filter 0.3s ease; }
+    .blur-poster:hover { filter: blur(5px); }
+    .fr-text { display: none; }
+    body.show-fr .fr-text { display: block; }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+  </style>
+</head>
+<body class="font-sans min-h-screen flex flex-col">
+
+  <!-- =========================================================
+       ✏️ EDIT YOUR LINKS & CONTENT HERE (NO CODING NEEDED!)
+       Only add voting items happening JANUARY 2, 2027 AND ABOVE.
+       Leave voting: [] for "Coming Soon".
+       ========================================================= -->
+  <script>
+    const HUB_DATA = {
+      links: {
+        myX: "https://x.com/A2OSOULCANADA",
+        myIG: "https://instagram.com/A2OSOULCANADA",
+        officialYT: "https://www.youtube.com/@A2OWORLD",
+        officialSpotify: "https://open.spotify.com"
+      },
+
+      teasers: [
+        {
+          title: "SBS Gayo Daejeon • Dec 25",
+          snippet: "SOULFUL CHRISTMAS mass hashtag event details & times.",
+          snippetFr: "Détails et horaires de l'événement hashtag SOULFUL CHRISTMAS.",
+          postUrl: "https://x.com/A2OSOULCANADA",
+          label: "View Full Poster on X →"
+        },
+        {
+          title: "MBC Gayo Daejejeon • Dec 31",
+          snippet: "2026 FINALE WITH A2OSOUL countdown & hashtag guide.",
+          snippetFr: "Compte à rebours et guide hashtag pour la finale 2026.",
+          postUrl: "https://x.com/A2OSOULCANADA",
+          label: "View Full Poster on X →"
+        }
+      ],
+
+      schedule: [
+        {
+          event: "SUPERSTAR MV Mass Streaming Party (Dec 21–24)",
+          kst: "8:00 PM – 11:00 PM KST",
+          cst: "5:00 AM – 8:00 AM CST",
+          est: "6:00 AM – 9:00 AM EST",
+          pst: "3:00 AM – 6:00 AM PST"
+        },
+        {
+          event: "SBS Gayo Daejeon — SOULFUL CHRISTMAS (Dec 25)",
+          kst: "5:30 PM KST",
+          cst: "2:30 AM CST",
+          est: "3:30 AM EST",
+          pst: "12:30 AM PST"
+        },
+        {
+          event: "MBC Gayo Daejejeon — 2026 Finale (Dec 31)",
+          kst: "8:20 PM KST",
+          cst: "5:20 AM CST",
+          est: "6:20 AM EST",
+          pst: "3:20 AM PST"
+        },
+        {
+          event: "Seoha's Birthday & Fan Hub Launch (Jan 1, 2027)",
+          kst: "Jan 1, 2027 KST",
+          cst: "Dec 31 / Jan 1 CST",
+          est: "Dec 31 / Jan 1 EST",
+          pst: "Dec 31 / Jan 1 PST"
+        }
+      ],
+
+      // VOTING ITEMS (Jan 2, 2027 and above ONLY).
+      // Keep each event & member separate (duplicate the app name if needed, never combine them).
+      // Leave [] to automatically show "Coming Soon".
+      // Example format when a Jan 2+ poll is confirmed:
+      // {
+      //   id: "jan2_v1",
+      //   app: "App Name",
+      //   event: "Event Name (Jan 2+)",
+      //   target: "A2O SOUL or Member Name",
+      //   targetFr: "A2O SOUL ou Nom du membre",
+      //   url: "https://verified-link-here"
+      // }
+      voting: [],
+
+      // Other free daily support actions (no paid tools/memberships/streams)
+      extraTasks: [
+        { id: "t1", label: 'Stream "SUPERSTAR" MV on YouTube (Free)' },
+        { id: "t2", label: "Share/engage with verified @A2OSOULCANADA updates" }
+      ],
+
+      // NEWS tab = official news, milestones, and articles (with source credits!)
+      news: [
+        {
+          date: "Dec 20, 2026",
+          title: "\"SUPERSTAR\" MV Nearing 7M Views on YouTube",
+          summary: "Currently sitting at 6.97M+ views and 162K+ likes on A2O WORLD.",
+          summaryFr: "Actuellement à plus de 6,97 M de vues et 162 K mentions J'aime sur A2O WORLD.",
+          credit: "Source: A2O WORLD (YouTube)",
+          url: "https://www.youtube.com/@A2OWORLD"
+        }
+      ],
+
+      // UPDATES tab = quick fanbase reminders, voting waves, and post alerts
+      updates: [
+        {
+          date: "Dec 20–30, 2026",
+          title: "2026 Hanteo Music Awards — Round 1 Voting",
+          summary: "Don't forget to drop your free daily votes before Dec 30!",
+          summaryFr: "N'oubliez pas d'envoyer vos votes quotidiens gratuits avant le 30 déc. !",
+          url: "https://x.com/A2OSOULCANADA"
+        },
+        {
+          date: "Dec 20–27, 2026",
+          title: "StarVibe 2026 Year-End K-Pop Stage King Poll",
+          summary: "Support ZAI in the free StarVibe poll while it's open.",
+          summaryFr: "Soutenez ZAI dans le sondage gratuit StarVibe.",
+          url: "https://x.com/A2OSOULCANADA"
+        }
+      ]
+    };
+  </script>
+
+  <!-- Header -->
+  <header class="bg-navyLight border-b-2 border-crimson sticky top-0 z-20 shadow-lg">
+    <div class="max-w-5xl mx-auto px-4 py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+      <div>
+        <h1 class="text-2xl font-extrabold tracking-tight text-white">A2O SOUL <span class="text-crimson">FAN HUB</span></h1>
+        <p class="text-xs text-softGray mt-0.5">By @A2OSOULCANADA • 100% Free &amp; Verified Actions Only</p>
+      </div>
+      <div class="flex items-center gap-2 flex-wrap">
+        <span id="countdown" class="text-xs font-semibold bg-navy border border-softGray/30 px-3 py-1.5 rounded-full text-softGray">
+          Loading countdown...
+        </span>
+        <button onclick="toggleLang()" class="text-xs font-semibold bg-navy hover:bg-crimson border border-softGray/40 px-3 py-1.5 rounded-full transition">
+          EN / FR
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Quick Links Bar (Your X & IG + Official YouTube & Spotify) -->
+  <div class="max-w-5xl w-full mx-auto px-4 pt-4">
+    <div id="links-bar" class="flex flex-wrap gap-2"></div>
+  </div>
+
+  <!-- Navigation Tabs -->
+  <nav class="max-w-5xl w-full mx-auto px-4 pt-4 flex flex-wrap gap-2">
+    <button onclick="showTab('home', this)" class="tab-btn bg-crimson text-white font-semibold px-4 py-2 rounded-lg text-sm transition">Home &amp; Teasers</button>
+    <button onclick="showTab('schedule', this)" class="tab-btn bg-navyLight text-softGray hover:text-white border border-softGray/20 px-4 py-2 rounded-lg text-sm transition">Schedule</button>
+    <button onclick="showTab('tasks', this)" class="tab-btn bg-navyLight text-softGray hover:text-white border border-softGray/20 px-4 py-2 rounded-lg text-sm transition">Daily Support</button>
+    <button onclick="showTab('news', this)" class="tab-btn bg-navyLight text-softGray hover:text-white border border-softGray/20 px-4 py-2 rounded-lg text-sm transition">News</button>
+    <button onclick="showTab('updates', this)" class="tab-btn bg-navyLight text-softGray hover:text-white border border-softGray/20 px-4 py-2 rounded-lg text-sm transition">Updates</button>
+  </nav>
+
+  <!-- Main Content -->
+  <main class="max-w-5xl w-full mx-auto px-4 py-6 flex-1">
+
+    <!-- HOME & TEASERS -->
+    <section id="home" class="tab-panel active space-y-5">
+      <div class="grid md:grid-cols-2 gap-4" id="teasers-grid"></div>
+      <div class="bg-navyLight border border-softGray/20 rounded-xl p-5">
+        <h2 class="text-lg font-bold mb-1">Weekly Calendar Note</h2>
+        <p class="text-sm text-softGray">Keep this spot updated every Sunday with A2O SOUL's schedule for the week.</p>
+        <p class="fr-text text-xs text-softGray/80 italic mt-1">Mis à jour chaque dimanche avec le calendrier de la semaine d'A2O SOUL.</p>
+      </div>
+    </section>
+
+    <!-- SCHEDULE -->
+    <section id="schedule" class="tab-panel space-y-4">
+      <div class="bg-navyLight border border-softGray/20 rounded-xl p-5">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-4">
+          <h2 class="text-lg font-bold">Upcoming Events &amp; Broadcasts</h2>
+          <div class="flex gap-1.5 flex-wrap">
+            <button onclick="setTZ('CST', this)" class="tz-btn bg-white text-navy font-bold px-3 py-1 rounded text-xs">CST</button>
+            <button onclick="setTZ('EST', this)" class="tz-btn bg-navy text-softGray border border-softGray/30 px-3 py-1 rounded text-xs">EST</button>
+            <button onclick="setTZ('PST', this)" class="tz-btn bg-navy text-softGray border border-softGray/30 px-3 py-1 rounded text-xs">PST</button>
+            <button onclick="setTZ('KST', this)" class="tz-btn bg-navy text-softGray border border-softGray/30 px-3 py-1 rounded text-xs">KST</button>
+          </div>
+        </div>
+        <div id="schedule-list" class="divide-y divide-softGray/15"></div>
+      </div>
+    </section>
+
+    <!-- DAILY SUPPORT & JAN 2+ VOTING -->
+    <section id="tasks" class="tab-panel space-y-5">
+      <div class="bg-navyLight border border-softGray/20 rounded-xl p-5">
+        <div class="flex items-center justify-between gap-2 mb-2">
+          <h2 class="text-lg font-bold">Free Daily Support Progress</h2>
+          <span id="progress-label" class="text-xs font-semibold text-crimson">0 Done</span>
+        </div>
+        <div class="w-full bg-navy rounded-full h-2.5 mb-3 overflow-hidden">
+          <div id="progress-bar" class="bg-crimson h-2.5 rounded-full transition-all" style="width: 0%"></div>
+        </div>
+        <p class="text-xs text-softGray/70">Voting items here are for January 2, 2027 and above only, tracked separately by event and member. No paid tools or memberships.</p>
+      </div>
+
+      <div class="bg-navyLight border border-softGray/20 rounded-xl p-5 space-y-3">
+        <h3 class="text-base font-bold">Voting (Jan 2, 2027 &amp; Above)</h3>
+        <div id="voting-list" class="space-y-2.5"></div>
+      </div>
+
+      <div class="bg-navyLight border border-softGray/20 rounded-xl p-5 space-y-2.5">
+        <h3 class="text-base font-bold">Other Free Daily Actions</h3>
+        <div id="extra-tasks-list" class="space-y-2.5 text-sm"></div>
+      </div>
+    </section>
+
+    <!-- NEWS (SEPARATE TAB) -->
+    <section id="news" class="tab-panel space-y-4">
+      <h2 class="text-lg font-bold">Official News &amp; Milestones</h2>
+      <div id="news-list" class="grid md:grid-cols-2 gap-4"></div>
+    </section>
+
+    <!-- UPDATES (SEPARATE TAB) -->
+    <section id="updates" class="tab-panel space-y-4">
+      <h2 class="text-lg font-bold">Fanbase Updates &amp; Reminders</h2>
+      <div id="updates-list" class="grid md:grid-cols-2 gap-4"></div>
+    </section>
+
+  </main>
+
+  <footer class="bg-navyLight/60 border-t border-softGray/15 py-4 mt-8">
+    <div class="max-w-5xl mx-auto px-4 text-center text-xs text-softGray">
+      Fan account • Not affiliated with A2O Entertainment • Built solo by @A2OSOULCANADA
+    </div>
+  </footer>
+
+  <script>
+    // Render Quick Links Bar
+    document.getElementById('links-bar').innerHTML = `
+      <a href="${HUB_DATA.links.myX}" target="_blank" rel="noopener" class="text-xs font-semibold bg-crimson hover:bg-crimsonDark text-white px-3 py-1.5 rounded-full">My X (@A2OSOULCANADA)</a>
+      <a href="${HUB_DATA.links.myIG}" target="_blank" rel="noopener" class="text-xs font-semibold bg-navyLight hover:bg-crimson border border-softGray/30 text-white px-3 py-1.5 rounded-full">My Instagram</a>
+      <a href="${HUB_DATA.links.officialYT}" target="_blank" rel="noopener" class="text-xs font-semibold bg-navyLight hover:bg-crimson border border-softGray/30 text-white px-3 py-1.5 rounded-full">Official YouTube</a>
+      <a href="${HUB_DATA.links.officialSpotify}" target="_blank" rel="noopener" class="text-xs font-semibold bg-navyLight hover:bg-crimson border border-softGray/30 text-white px-3 py-1.5 rounded-full">Official Spotify</a>
+    `;
+
+    // Render Blurred Poster Teasers
+    document.getElementById('teasers-grid').innerHTML = HUB_DATA.teasers.map(t => `
+      <div class="bg-navyLight border border-softGray/20 rounded-xl p-5 flex flex-col gap-3">
+        <div class="h-28 rounded-lg bg-gradient-to-br from-crimson via-[#7A091B] to-navy blur-poster"></div>
+        <div>
+          <h3 class="font-bold text-base">${t.title}</h3>
+          <p class="text-sm text-softGray mt-1">${t.snippet}</p>
+          <p class="fr-text text-xs text-softGray/80 italic mt-1">${t.snippetFr}</p>
+        </div>
+        <a href="${t.postUrl}" target="_blank" rel="noopener" class="text-sm font-semibold text-crimson hover:underline mt-auto">${t.label}</a>
+      </div>
+    `).join('');
+
+    // Render Jan 2+ Voting Cards or "Coming Soon"
+    const votingContainer = document.getElementById('voting-list');
+    if (!HUB_DATA.voting || HUB_DATA.voting.length === 0) {
+      votingContainer.innerHTML = `
+        <div class="p-4 bg-navy/70 border border-softGray/15 rounded-lg">
+          <div class="text-sm font-bold text-white">Coming Soon</div>
+          <p class="text-xs text-softGray mt-1">Voting items for January 2, 2027 and above will appear here once announced.</p>
+          <p class="fr-text text-xs text-softGray/80 italic mt-1">À venir — les votes à partir du 2 janvier 2027 s'afficheront ici dès leur annonce.</p>
+        </div>
+      `;
+    } else {
+      votingContainer.innerHTML = HUB_DATA.voting.map(v => `
+        <div class="p-3 bg-navy/70 border border-softGray/15 rounded-lg flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+          <label class="flex items-start gap-3 cursor-pointer flex-1">
+            <input type="checkbox" data-id="${v.id}" class="accent-crimson w-4 h-4 mt-1" />
+            <div class="space-y-1">
+              <div class="text-sm font-bold text-white">${v.app}</div>
+              <div class="text-xs text-softGray">${v.event}</div>
+              <div class="inline-flex items-center gap-1.5 text-xs font-semibold bg-crimson/20 border border-crimson/50 text-white px-2.5 py-0.5 rounded-full">
+                <span>Voting for:</span>
+                <span>${v.target}</span>
+                <span class="fr-text italic text-softGray">(${v.targetFr})</span>
+              </div>
+            </div>
+          </label>
+          <a href="${v.url}" target="_blank" rel="noopener" class="text-xs font-semibold bg-crimson hover:bg-crimsonDark text-white px-3 py-1.5 rounded-lg self-start sm:self-center shrink-0">
+            Open App →
+          </a>
+        </div>
+      `).join('');
+    }
+
+    // Render Extra Free Daily Tasks
+    document.getElementById('extra-tasks-list').innerHTML = HUB_DATA.extraTasks.map(t => `
+      <label class="flex items-center gap-3 p-2.5 bg-navy/60 rounded-lg cursor-pointer hover:bg-navy">
+        <input type="checkbox" data-id="${t.id}" class="accent-crimson w-4 h-4" />
+        <span>${t.label}</span>
+      </label>
+    `).join('');
+
+    // Render News Tab
+    document.getElementById('news-list').innerHTML = HUB_DATA.news.map(n => `
+      <div class="bg-navyLight border border-softGray/20 rounded-xl p-5 flex flex-col gap-2">
+        <span class="text-xs text-crimson font-semibold">${n.date}</span>
+        <h3 class="font-bold text-base">${n.title}</h3>
+        <p class="text-sm text-softGray">${n.summary}</p>
+        <p class="fr-text text-xs text-softGray/80 italic">${n.summaryFr}</p>
+        <p class="text-xs text-softGray/70 mt-1">${n.credit}</p>
+        <a href="${n.url}" target="_blank" rel="noopener" class="text-xs font-semibold text-white hover:text-crimson underline mt-1">Original Source →</a>
+      </div>
+    `).join('');
+
+    // Render Updates Tab
+    document.getElementById('updates-list').innerHTML = HUB_DATA.updates.map(u => `
+      <div class="bg-navyLight border border-softGray/20 rounded-xl p-5 flex flex-col gap-2">
+        <span class="text-xs text-softGray font-semibold">${u.date}</span>
+        <h3 class="font-bold text-base">${u.title}</h3>
+        <p class="text-sm text-softGray">${u.summary}</p>
+        <p class="fr-text text-xs text-softGray/80 italic">${u.summaryFr}</p>
+        <a href="${u.url}" target="_blank" rel="noopener" class="text-xs font-semibold text-crimson hover:underline mt-1">See Post on X →</a>
+      </div>
+    `).join('');
+
+    // Timezone Logic
+    let currentTZ = 'CST';
+    function renderSchedule() {
+      document.getElementById('schedule-list').innerHTML = HUB_DATA.schedule.map(ev => `
+        <div class="py-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1">
+          <span class="font-medium text-sm">${ev.event}</span>
+          <span class="text-xs font-bold text-crimson">${ev[currentTZ.toLowerCase()]}</span>
+        </div>
+      `).join('');
+    }
+    function setTZ(tz, btn) {
+      currentTZ = tz;
+      document.querySelectorAll('.tz-btn').forEach(b => {
+        b.className = 'tz-btn bg-navy text-softGray border border-softGray/30 px-3 py-1 rounded text-xs';
+      });
+      btn.className = 'tz-btn bg-white text-navy font-bold px-3 py-1 rounded text-xs';
+      renderSchedule();
+    }
+    renderSchedule();
+
+    // Tabs
+    function showTab(id, btn) {
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(b => {
+        b.className = 'tab-btn bg-navyLight text-softGray hover:text-white border border-softGray/20 px-4 py-2 rounded-lg text-sm transition';
+      });
+      document.getElementById(id).classList.add('active');
+      btn.className = 'tab-btn bg-crimson text-white font-semibold px-4 py-2 rounded-lg text-sm transition';
+    }
+
+    // EN/FR Toggle
+    function toggleLang() {
+      document.body.classList.toggle('show-fr');
+    }
+
+    // Checklist Progress Bar
+    const checkboxes = document.querySelectorAll('input[type="checkbox"][data-id]');
+    function updateProgress() {
+      const done = Array.from(checkboxes).filter(c => c.checked).length;
+      const total = checkboxes.length || 1;
+      const pct = Math.round((done / total) * 100);
+      document.getElementById('progress-label').textContent = `${done} / ${checkboxes.length} Done`;
+      document.getElementById('progress-bar').style.width = `${pct}%`;
+    }
+    checkboxes.forEach(c => {
+      const key = 'a2o_v4_' + c.dataset.id;
+      c.checked = localStorage.getItem(key) === 'true';
+      c.addEventListener('change', () => {
+        localStorage.setItem(key, c.checked);
+        updateProgress();
+      });
+    });
+    updateProgress();
+
+    // Countdown to Jan 1, 2027 (CST)
+    function updateCountdown() {
+      const target = new Date('2027-01-01T00:00:00-06:00').getTime();
+      const diff = target - Date.now();
+      if (diff <= 0) {
+        document.getElementById('countdown').textContent = '🎉 Happy Seoha Day & Launch Day!';
+        return;
+      }
+      const d = Math.floor(diff / 86400000);
+      const h = Math.floor((diff % 86400000) / 3600000);
+      const m = Math.floor((diff % 3600000) / 60000);
+      document.getElementById('countdown').textContent = `Launch: ${d}d ${h}h ${m}m`;
+    }
+    updateCountdown();
+    setInterval(updateCountdown, 60000);
+  </script>
+</body>
+</html>
